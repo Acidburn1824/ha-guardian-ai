@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Guardian AI",
+        "description": "Démarrer la surveillance locale."
+      }
+    },
+    "abort": {
+      "already_configured": "Déjà configuré"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "warnings": {
+        "name": "Alertes"
+      },
+      "information": {
+        "name": "Information"
+      },
+      "pending": {
+        "name": "Contrôles en attente"
+      }
+    }
+  }
+}

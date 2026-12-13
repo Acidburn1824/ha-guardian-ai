@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Guardian AI",
+        "description": "Start local monitoring."
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "warnings": {
+        "name": "Warnings"
+      },
+      "information": {
+        "name": "Information"
+      },
+      "pending": {
+        "name": "Pending checks"
+      }
+    }
+  }
+}
