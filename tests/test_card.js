@@ -1,0 +1,24 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+let Card;
+const sandbox = {HTMLElement:class {}, customElements:{get:()=>false,define:(_,c)=>Card=c},window:{},console:{error:()=>{}}};
+vm.runInNewContext(fs.readFileSync('custom_components/guardian_ai/www/guardian-ai-card.js','utf8'),sandbox);
+(async()=>{
+ const card=new Card();let renders=0,calls=0,resolve;
+ card.render=()=>renders++;
+ card._hass={callService:()=>{calls++;return new Promise(r=>resolve=r)}};
+ const task=card.runAction('scan',{entity_id:'button.scan'});
+ assert.equal(card._busy,'scan');
+ await card.runAction('scan',{entity_id:'button.scan'});
+ assert.equal(calls,1);
+ resolve();await task;
+ assert.equal(card._busy,null);assert.equal(card._feedback.ok,true);
+ card._hass={callService:async()=>{throw Error('test')}};
+ await card.runAction('analyze',{entity_id:'button.ai'});
+ assert.equal(card._feedback.ok,false);assert.equal(card._busy,null);
+ card.hass={language:'fr',states:{a:{entity_id:'a',state:'1',attributes:{guardian_role:'health'}}}};
+ const before=renders;
+ card.hass={language:'fr',states:{a:{entity_id:'a',state:'1',attributes:{guardian_role:'health'}},b:{entity_id:'b',state:'2',attributes:{}}}};
+ assert.equal(renders,before);
+})().catch(err=>{console.error(err);process.exitCode=1;});

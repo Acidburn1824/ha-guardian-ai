@@ -11,3 +11,5 @@ jobs:
       - run: python -m compileall -q custom_components/guardian_ai tests
       - run: python -m unittest discover -s tests
       - run: node --check custom_components/guardian_ai/www/guardian-ai-card.js
+
+      - run: node tests/test_card.js

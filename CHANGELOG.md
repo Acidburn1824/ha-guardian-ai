@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.3
+- Circular animated health gauge with reduced-motion support.
+- Immediate action feedback, duplicate-click protection and success/error status.
+- Skip redraws for unrelated Home Assistant state updates.
+- No changes to monitoring or AI processing time. Runtime UI validation pending.
+
 ## 1.0.0-beta.2
 - Separate unobserved incidents and pending confirmations from verified findings.
 - Bound incident attributes by JSON byte size to reduce Recorder warnings.
