@@ -5,6 +5,8 @@
 - Local recommendations and optional new-warning notifications.
 - Manual conversation agent analysis, disabled by default, anonymized input.
 - Enhanced card and options reload.
+- Localized card recommendations, last-scan display, preserved expanded sections.
+- AI request timeout (60 seconds).
 - Runtime testing pending; resource registration remains manual.
 
 ## 0.3.0 — Alpha
