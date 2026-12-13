@@ -10,7 +10,7 @@ def reconcile(active, closed, findings, observed, excluded, pending, now, limit=
     for key, old in previous.items():
         eid, kind = key
         if eid in pending and kind == "unavailable" and eid not in excluded:
-            result.append(old)
+            result.append({**old, "observation": "pending"})
             continue
         if eid not in observed and eid not in excluded and kind != "missing_entity":
             result.append({**old, "observation": "not_observed"})

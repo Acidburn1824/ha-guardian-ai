@@ -9,7 +9,7 @@
 
 Guardian AI est une intégration communautaire open source de surveillance et de diagnostic. Elle fonctionne localement sans abonnement, sans YAML pour l'intégration et sans IA obligatoire.
 
-**Version actuelle : V1.0.0-beta.1 — Guardian AI.** Tests Python, JavaScript, HACS et Hassfest réussis sur le code de la bêta. Les fonctions de base et une première analyse IA ont été validées sur Home Assistant en V0.4.0 ; la validation réelle de la V1 reste à compléter.
+**Version actuelle : V1.0.0-beta.2 — Guardian AI.** Tests de la bêta 2 en cours de validation. Les fonctions de base et une première analyse IA ont été validées sur Home Assistant en V0.4.0 ; la validation réelle de la V1 reste à compléter.
 
 | Fonction | Description |
 |---|---|
@@ -42,7 +42,7 @@ Le dépôt n'est pas encore inclus dans le catalogue officiel.
 
 ### Carte Lovelace
 
-Dans les ressources des tableaux de bord, ajouter (ou mettre à jour) le module JavaScript `/guardian_ai/guardian-ai-card.js?v=1.0.0-beta.1`. Actualiser le navigateur puis ajouter une carte manuelle :
+Dans les ressources des tableaux de bord, ajouter (ou mettre à jour) le module JavaScript `/guardian_ai/guardian-ai-card.js?v=1.0.0-beta.2`. Actualiser le navigateur puis ajouter une carte manuelle :
 
 ```yaml
 type: custom:guardian-ai-card
@@ -58,13 +58,13 @@ Par défaut, Guardian transmet uniquement les types et niveaux des 50 premiers i
 
 ### Interprétation et limites
 
-Une valeur stable ne prouve pas une panne; la détection des rapports absents doit être activée uniquement pour les capteurs qui transmettent régulièrement. Une automatisation inactive n'est pas nécessairement défaillante. Une clôture par exclusion ou disparition de l'entité ne prouve pas sa réparation. La temporisation d'indisponibilité repart au redémarrage. Les attributs des alertes/informations sont limités à 100 incidents chacun, ceux de l'historique aux 20 derniers; les compteurs restent complets.
+Une valeur stable ne prouve pas une panne; la détection des rapports absents doit être activée uniquement pour les capteurs qui transmettent régulièrement. Une automatisation inactive n'est pas nécessairement défaillante. Une clôture par exclusion ou disparition de l'entité ne prouve pas sa réparation. La temporisation d'indisponibilité repart au redémarrage. Les attributs sont limités à 10 000 octets de données d'incidents, avec au maximum 100 incidents par capteur (20 pour l'historique). Les compteurs restent complets.
 
 ## English
 
 HA Guardian AI is a free, open-source Home Assistant monitoring integration. Local monitoring requires no external service, subscription or YAML integration setup. AI is optional.
 
-**Current release: V1.0.0-beta.1 — Guardian AI.** Python, JavaScript, HACS and Hassfest checks passed for the beta code. Core monitoring and initial AI analysis were verified on a live installation in V0.4.0; V1 live validation remains pending.
+**Current release: V1.0.0-beta.2 — Guardian AI.** Beta 2 automated checks pending. Core monitoring and initial AI analysis were verified on a live installation in V0.4.0; V1 live validation remains pending.
 
 Features: five-minute polling, manual scan, configurable unavailability and low-battery thresholds, exclusions, opt-in silent/unknown sensors and idle automations, local recommendations, persistent history (200 closed incidents), optional HA notifications, manual AI analysis and bundled dashboard card.
 
@@ -74,7 +74,7 @@ Add `https://github.com/Acidburn1824/ha-guardian-ai` as a custom Integration rep
 
 **HACS versions:** prefer GitHub releases. If HACS displays a commit hash, open the repository menu → Redownload → Need a different version? → Release and select the published version (including pre-releases for beta testing).
 
-Register `/guardian_ai/guardian-ai-card.js?v=1.0.0-beta.1` as a dashboard JavaScript module and add the card using the YAML above. Update the existing resource rather than duplicating it.
+Register `/guardian_ai/guardian-ai-card.js?v=1.0.0-beta.2` as a dashboard JavaScript module and add the card using the YAML above. Update the existing resource rather than duplicating it.
 
 ### AI and privacy
 
@@ -82,13 +82,19 @@ AI is off by default. Configure a Home Assistant conversation agent **without de
 
 ### Limitations
 
-Stable readings or idle automations are not proof of failure. Select regularly reporting sensors for missing-report detection. Closed incidents can reflect exclusion or disappearance, not repair. Unavailability confirmation restarts on reload. Incident attributes are capped at 100 warnings/information each and 20 recent closed incidents; counts are complete.
+Stable readings or idle automations are not proof of failure. Select regularly reporting sensors for missing-report detection. Closed incidents can reflect exclusion or disappearance, not repair. Unavailability confirmation restarts on reload. Incident attributes are capped at a 10,000-byte incident payload and at most 100 records (20 for history); counts are complete.
 
-## V1.0.0-beta.1 — Nouveautés / What's new
+## V1.0.0-beta.2 — Nouveautés / What's new
 
-FR : contrôles opt-in des entités attendues, groupe d'exclusion mutuelle (états on simultanés), seuil de charge pour capteurs système en %, apprentissage local des mesures numériques (24 observations minimum, historique glissant de 288 échantillons, médiane et dispersion robuste), conservation des incidents lorsque l'entité disparaît, sélecteur d'agent IA et option explicite d'envoi des identifiants. Les noms restent privés par défaut. Les nouveaux contrôles sont des indices, pas des preuves de panne. Les capteurs système doivent déjà exister. Pas d'inspection automatique du YAML des automatisations ni de réparation automatique. Ressource carte manuelle : /guardian_ai/guardian-ai-card.js?v=1.0.0-beta.1.
+FR : contrôles opt-in des entités attendues, groupe d'exclusion mutuelle (états on simultanés), seuil de charge pour capteurs système en %, apprentissage local des mesures numériques (24 observations minimum, historique glissant de 288 échantillons, médiane et dispersion robuste), conservation des incidents lorsque l'entité disparaît, sélecteur d'agent IA et option explicite d'envoi des identifiants. Les noms restent privés par défaut. Les nouveaux contrôles sont des indices, pas des preuves de panne. Les capteurs système doivent déjà exister. Pas d'inspection automatique du YAML des automatisations ni de réparation automatique. Ressource carte manuelle : /guardian_ai/guardian-ai-card.js?v=1.0.0-beta.2.
 
 EN: opt-in expected-entity checks, one mutually exclusive on-state group, percentage resource threshold, local numeric baseline (24 minimum observations, 288 rolling samples, median and robust dispersion), retained incidents when entities disappear, AI agent selector and explicit entity-ID sharing option. IDs private by default. Findings are hints, not proof of failure. Existing system sensors required. No automatic automation YAML inspection or repairs. Manual card resource as above. Beta runtime validation pending.
+
+## Beta 2 — Corrections / Fixes
+
+FR : incidents non observés conservés séparément, exclus des alertes confirmées et de l'IA. Les indisponibilités en attente restent en attente. Attributs bornés pour le Recorder. Nouveau capteur et jauge de santé : pourcentage des entités observées sans alerte confirmée ni contrôle en attente, dédupliquées par identifiant. Les incidents non observés sont affichés séparément. Ce score ne garantit pas le fonctionnement de tous les appareils.
+
+EN: unobserved incidents retained separately, excluded from confirmed warnings and AI input. Pending unavailable states remain pending. Byte-bounded Recorder attributes. New health sensor and gauge: percentage of observed entities without confirmed warnings or pending checks, deduplicated by entity ID. Unobserved incidents displayed separately. Score is not a guarantee of correct device operation.
 
 ## Roadmap / Feuille de route
 

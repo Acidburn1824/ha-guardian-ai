@@ -29,3 +29,10 @@ class HistoryTests(unittest.TestCase):
         a,c=m.reconcile([item],[],[],set(),set(),set(),"t2")
         self.assertEqual(a[0]["observation"],"not_observed")
         self.assertEqual(c,[])
+    def test_pending_is_unverified(self):
+        item={"entity":"sensor.a","type":"unavailable","severity":"warning","first_detected":"t1","observation":"not_observed"}
+        a,c=m.reconcile([item],[],[],{"sensor.a"},set(),{"sensor.a"},"t2")
+        self.assertEqual(a[0]["observation"],"pending")
+        a,c=m.reconcile(a,c,[{"entity":"sensor.a","type":"unavailable","severity":"warning"}],{"sensor.a"},set(),set(),"t3")
+        self.assertNotIn("observation",a[0])
+        self.assertEqual(a[0]["first_detected"],"t1")

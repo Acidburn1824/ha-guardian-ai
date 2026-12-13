@@ -29,6 +29,12 @@
       },
       "brain": {
         "name": "Analyse IA"
+      },
+      "unobserved": {
+        "name": "Incidents non observés"
+      },
+      "health": {
+        "name": "Score de santé"
       }
     },
     "button": {

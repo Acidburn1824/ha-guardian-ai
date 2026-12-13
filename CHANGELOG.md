@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.2
+- Separate unobserved incidents and pending confirmations from verified findings.
+- Bound incident attributes by JSON byte size to reduce Recorder warnings.
+- Add health score sensor and dashboard gauge, plus unobserved incident details.
+- Add regression tests and update bilingual README.
+- Runtime verification pending.
+
 ## 1.0.0-beta.1 — Development
 - Opt-in expected entities, mutual exclusion group, system percentage thresholds, rolling numeric baseline.
 - Retain incidents when observations disappear; mark them unobserved.

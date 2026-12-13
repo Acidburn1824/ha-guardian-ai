@@ -4,6 +4,7 @@ from time import monotonic
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 from .history import reconcile
+from .attributes import health_score
 from .watch import inspect_watch
 from .advanced import inspect_silent, summarize
 from .diagnostics import inspect_extra, report, new_warnings
@@ -54,7 +55,9 @@ class GuardianCoordinator(DataUpdateCoordinator):
         if self.history is None:
             self.history = await self.store.async_load() or {"active": [], "closed": []}
         active, closed = reconcile(self.history["active"], self.history["closed"], confirmed, {s.entity_id for s in states}, excluded, pending, dt_util.utcnow().isoformat())
-        new = new_warnings(self.history["active"], active)
+        verified = [x for x in active if x.get("observation") not in ("not_observed", "pending")]
+        uncertain = [x for x in active if x.get("observation") == "not_observed"]
+        new = new_warnings(self.history["active"], verified)
         new_history = {"active": active, "closed": closed}
         if new_history != self.history:
             await self.store.async_save(new_history)
@@ -63,4 +66,4 @@ class GuardianCoordinator(DataUpdateCoordinator):
             persistent_notification.async_create(self.hass,
                 "\n".join(f"{x['entity']}: {x['type']}" for x in new[:20]),
                 title="Guardian AI", notification_id=f"guardian_ai_{self.entry.entry_id}")
-        return {"incidents": report(active), "pending": len(pending - {x["entity"] for x in active if x["type"] == "unavailable"}), "closed": closed, "observed": sum(s.entity_id not in excluded for s in states), "categories": summarize(active), "last_scan": dt_util.utcnow().isoformat()}
+        return {"incidents": report(verified), "unobserved": uncertain, "health": health_score({s.entity_id for s in states if s.entity_id not in excluded}, verified, pending), "pending": len(pending), "closed": closed, "observed": sum(s.entity_id not in excluded for s in states), "categories": summarize(verified), "last_scan": dt_util.utcnow().isoformat()}
