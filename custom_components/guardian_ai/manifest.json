@@ -1,7 +1,7 @@
 {
   "domain": "guardian_ai",
   "name": "HA Guardian AI",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "config_flow": true,
   "documentation": "https://github.com/Acidburn1824/ha-guardian-ai",
   "issue_tracker": "https://github.com/Acidburn1824/ha-guardian-ai/issues",
@@ -9,5 +9,8 @@
     "@Acidburn1824"
   ],
   "iot_class": "local_polling",
-  "integration_type": "service"
+  "integration_type": "service",
+  "dependencies": [
+    "http"
+  ]
 }

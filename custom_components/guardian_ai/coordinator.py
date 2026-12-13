@@ -4,6 +4,7 @@ from time import monotonic
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 from .history import reconcile
+from .advanced import inspect_silent, summarize
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.helpers import entity_registry as er
 from .monitor import inspect_states
@@ -25,6 +26,7 @@ class GuardianCoordinator(DataUpdateCoordinator):
             excluded.update(entity.entity_id for entity in registry.entities.values() if entity.hidden_by is not None or entity.disabled_by is not None)
         states = self.hass.states.async_all()
         findings = inspect_states(states, excluded, options.get("battery_threshold", 15))
+        findings.extend(inspect_silent(states, set(options.get("silent_entities", [])), excluded, dt_util.utcnow(), options.get("silent_hours", 24)))
         current = {x["entity"] for x in findings if x["type"] == "unavailable"}
         now = monotonic()
         self.first_seen = {eid: self.first_seen.get(eid, now) for eid in current}
@@ -38,4 +40,4 @@ class GuardianCoordinator(DataUpdateCoordinator):
         if new_history != self.history:
             await self.store.async_save(new_history)
             self.history = new_history
-        return {"incidents": active, "pending": len(pending - {x["entity"] for x in active if x["type"] == "unavailable"}), "closed": closed}
+        return {"incidents": active, "pending": len(pending - {x["entity"] for x in active if x["type"] == "unavailable"}), "closed": closed, "observed": sum(s.entity_id not in excluded for s in states), "categories": summarize(active)}

@@ -4,7 +4,7 @@ from .const import DOMAIN
 
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([GuardianSensor(coordinator, entry.entry_id, key) for key in ("warnings", "information", "pending", "history")])
+    async_add_entities([GuardianSensor(coordinator, entry.entry_id, key) for key in ("warnings", "information", "pending", "history", "overview")])
 
 class GuardianSensor(CoordinatorEntity, SensorEntity):
     _attr_has_entity_name = True
@@ -18,6 +18,8 @@ class GuardianSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def native_value(self):
+        if self.key == "overview":
+            return self.coordinator.data["observed"]
         if self.key == "history":
             return len(self.coordinator.data["closed"])
         if self.key == "pending":
@@ -27,9 +29,11 @@ class GuardianSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
+        if self.key == "overview":
+            return {"categories": self.coordinator.data["categories"], "guardian_role": "overview"}
         if self.key == "history":
-            return {"incidents": list(reversed(self.coordinator.data["closed"][-20:])), "retention_limit": 200}
+            return {"guardian_role": "history", "incidents": list(reversed(self.coordinator.data["closed"][-20:])), "retention_limit": 200}
         if self.key == "pending":
-            return None
+            return {"guardian_role": "pending"}
         severity = "warning" if self.key == "warnings" else "info"
-        return {"incidents": [x for x in self.coordinator.data["incidents"] if x["severity"] == severity][:100], "truncated": self.native_value > 100}
+        return {"guardian_role": self.key, "incidents": [x for x in self.coordinator.data["incidents"] if x["severity"] == severity][:100], "truncated": self.native_value > 100}

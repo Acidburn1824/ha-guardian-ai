@@ -23,6 +23,14 @@
       },
       "history": {
         "name": "Incident history"
+      },
+      "overview": {
+        "name": "Overview"
+      }
+    },
+    "button": {
+      "scan": {
+        "name": "Run diagnostic"
       }
     }
   },
@@ -34,7 +42,9 @@
           "excluded_entities": "Excluded entities",
           "battery_threshold": "Battery threshold (%)",
           "unavailable_minutes": "Minimum unavailable duration (minutes)",
-          "ignore_hidden": "Ignore hidden or disabled entities"
+          "ignore_hidden": "Ignore hidden or disabled entities",
+          "silent_entities": "Sensors to monitor for missing reports",
+          "silent_hours": "Missing report threshold (hours)"
         }
       }
     }

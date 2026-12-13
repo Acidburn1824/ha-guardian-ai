@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — Alpha
+- Opt-in missing sensor report detection.
+- Overview sensor and manual diagnostic button.
+- Experimental bundled Lovelace card with manual resource registration.
+- AI, automation conflict analysis and notifications deferred.
+- Runtime and UI tests pending.
+
 ## 0.2.0 — Alpha
 - Persistent local incident history with first detection and closure timestamps.
 - Distinguish exclusions, missing observations and cleared findings.

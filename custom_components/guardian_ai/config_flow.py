@@ -26,5 +26,7 @@ class GuardianOptionsFlow(config_entries.OptionsFlow):
             vol.Optional("excluded_entities", default=options.get("excluded_entities", [])): selector.EntitySelector(selector.EntitySelectorConfig(multiple=True)),
             vol.Required("battery_threshold", default=options.get("battery_threshold", 15)): vol.All(vol.Coerce(int), vol.Range(min=0, max=100)),
             vol.Required("unavailable_minutes", default=options.get("unavailable_minutes", 15)): vol.All(vol.Coerce(int), vol.Range(min=5, max=1440)),
+            vol.Optional("silent_entities", default=options.get("silent_entities", [])): selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor", multiple=True)),
+            vol.Required("silent_hours", default=options.get("silent_hours", 24)): vol.All(vol.Coerce(int), vol.Range(min=1, max=720)),
             vol.Required("ignore_hidden", default=options.get("ignore_hidden", True)): bool,
         }))

@@ -23,6 +23,14 @@
       },
       "history": {
         "name": "Historique des incidents"
+      },
+      "overview": {
+        "name": "Vue générale"
+      }
+    },
+    "button": {
+      "scan": {
+        "name": "Diagnostic immédiat"
       }
     }
   },
@@ -34,7 +42,9 @@
           "excluded_entities": "Entités à exclure",
           "battery_threshold": "Seuil de batterie (%)",
           "unavailable_minutes": "Durée minimale d’indisponibilité (minutes)",
-          "ignore_hidden": "Ignorer les entités masquées ou désactivées"
+          "ignore_hidden": "Ignorer les entités masquées ou désactivées",
+          "silent_entities": "Capteurs à surveiller pour absence de transmission",
+          "silent_hours": "Délai sans transmission (heures)"
         }
       }
     }

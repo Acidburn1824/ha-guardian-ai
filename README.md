@@ -5,7 +5,7 @@
 <h1 align="center">HA Guardian AI</h1>
 <p align="center"><strong>Home Assistant automatise votre maison. Guardian AI vérifie qu'elle fonctionne vraiment.</strong></p>
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.2.0--alpha-orange">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.3.0--alpha-orange">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
   <img alt="HACS" src="https://img.shields.io/badge/HACS-custom-orange">
   <img alt="Privacy" src="https://img.shields.io/badge/privacy-local-green">
@@ -17,7 +17,7 @@
 
 HA Guardian AI est une intégration communautaire open source de surveillance et de diagnostic pour Home Assistant. Notre ambition : détecter les anomalies et, à terme, vérifier les résultats réels des automatisations.
 
-> **Version 0.2.0 Alpha :** surveillance locale en lecture seule. Le moteur IA n'est pas encore intégré. La V0.1.0 a été installée avec succès sur une première instance ; la V0.2.0 reste à valider en conditions réelles.
+> **Version 0.3.0 Alpha :** surveillance locale en lecture seule. Le moteur IA n'est pas encore intégré. La V0.1.0 a été installée avec succès sur une première instance ; la V0.3.0 reste à valider en conditions réelles.
 
 ### Fonctionnalités disponibles
 
@@ -62,10 +62,10 @@ Les attributs des capteurs Alertes et Informations contiennent jusqu'à 100 inci
 - [x] V0.1.0 — moteur de surveillance locale
 - [x] V0.1.1 — exclusions et seuils configurables
 - [x] V0.2.0 — historique persistant des incidents
-- [ ] V0.2.x — capteurs potentiellement figés, diagnostics avancés
-- [ ] V0.3 — analyse IA optionnelle, locale ou distante
+- [x] V0.3.0 — détection opt-in des capteurs silencieux, vue générale, bouton diagnostic, carte Lovelace expérimentale
+- [ ] Analyse IA optionnelle, locale ou distante
 - [ ] V0.4 — apprentissage des comportements habituels
-- [ ] V0.5 — carte Lovelace dédiée
+- [ ] Éditeur graphique et enrichissement de la carte
 - [ ] V1.0 — version stable et candidature au catalogue HACS
 
 Les fonctionnalités futures sont des objectifs, pas des fonctionnalités disponibles. Aucune réparation automatique n'est exécutée par cette version.
@@ -74,7 +74,7 @@ Les fonctionnalités futures sont des objectifs, pas des fonctionnalités dispon
 
 HA Guardian AI is an open-source, read-only health monitoring integration for Home Assistant. Its long-term goal is to detect abnormal behavior and verify actual automation outcomes.
 
-**Current version: 0.2.0 alpha.** No AI engine, API key, YAML or external service is required. Version 0.1.0 was installed successfully on one HA instance; 0.2.0 runtime validation is pending.
+**Current version: 0.3.0 alpha.** No AI engine, API key, YAML or external service is required. Version 0.1.0 was installed successfully on one HA instance; 0.3.0 runtime validation is pending.
 
 ### Features
 
@@ -89,7 +89,7 @@ HA Guardian AI is an open-source, read-only health monitoring integration for Ho
 
 In HACS, add `https://github.com/Acidburn1824/ha-guardian-ai` as a custom repository, category **Integration**. Download HA Guardian AI, restart Home Assistant, then go to **Settings → Devices & services → Add integration → HA Guardian AI**.
 
-Use the integration options to adjust monitoring thresholds and exclusions. Four sensors report warnings, information, pending checks and incident history. Warning and information sensor attributes list up to 100 incidents each; totals are not truncated. The unavailability confirmation timer resets when the integration restarts.
+Use the integration options to adjust monitoring thresholds and exclusions. Five sensors report warnings, information, pending checks and incident history. Warning and information sensor attributes list up to 100 incidents each; totals are not truncated. The unavailability confirmation timer resets when the integration restarts.
 
 ### Roadmap
 
@@ -118,3 +118,15 @@ Unit tests are included; the additional 0.2.0 tests have not yet been verified i
 ## Licence / License
 
 [MIT](LICENSE) — Acidburn1824.
+
+## Carte Lovelace / Dashboard card
+
+Après installation et redémarrage, ajouter la ressource JavaScript `/guardian_ai/guardian-ai-card.js` (module) dans les ressources du tableau de bord, puis ajouter une carte manuelle :
+
+```yaml
+type: custom:guardian-ai-card
+```
+
+La carte découvre les capteurs Guardian via leurs attributs. Les capteurs silencieux doivent être sélectionnés dans les options, et sont signalés si aucun rapport HA n'est reçu pendant le délai configuré (24 h par défaut). Une valeur stable n'est pas en elle-même une panne. Le bouton de diagnostic actualise les contrôles. IA, conflits d'automatisations et notifications restent à développer. La carte et l'intégration 0.3.0 n'ont pas encore été validées sur HA.
+
+After restart, register `/guardian_ai/guardian-ai-card.js` as a JavaScript module dashboard resource and use the YAML above. Opt-in silent sensor monitoring uses HA last_reported, not unchanged values. AI, automation conflict diagnostics and notifications are not implemented. Runtime and UI validation pending.
