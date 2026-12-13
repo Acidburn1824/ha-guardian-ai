@@ -9,7 +9,7 @@
 
 Guardian AI est une intégration communautaire open source de surveillance et de diagnostic. Elle fonctionne localement sans abonnement, sans YAML pour l'intégration et sans IA obligatoire.
 
-**V0.4.0 Alpha — Guardian Brain** : démarrage, surveillance, historique et première analyse OpenAI Conversation validés sur une installation réelle. Les notifications et la carte V0.4.0 restent à valider en conditions réelles. Le projet est expérimental.
+**Version actuelle : V1.0.0-beta.1 — Guardian AI.** Tests Python, JavaScript, HACS et Hassfest réussis sur le code de la bêta. Les fonctions de base et une première analyse IA ont été validées sur Home Assistant en V0.4.0 ; la validation réelle de la V1 reste à compléter.
 
 | Fonction | Description |
 |---|---|
@@ -20,7 +20,11 @@ Guardian AI est une intégration communautaire open source de surveillance et de
 | Capteurs | Détection opt-in des rapports absents et états inconnus |
 | Historique | 200 incidents clôturés conservés localement |
 | Notifications | Notification HA facultative lors de nouvelles alertes |
-| Guardian Brain | Analyse manuelle facultative via un agent conversationnel HA |
+| Guardian Brain 2.0 | Sélecteur d'agent IA, partage facultatif des identifiants |
+| Guardian Watch | Apprentissage statistique local des capteurs numériques sélectionnés |
+| Guardian Automation | Entités attendues manquantes et groupe d'exclusion mutuelle |
+| Guardian System | Seuil de charge des capteurs système existants |
+| Guardian Repair | Recommandations de diagnostic sans réparation automatique |
 | Carte Lovelace | Compteurs, détails, recommandations et analyse IA |
 
 ### Installation
@@ -38,7 +42,7 @@ Le dépôt n'est pas encore inclus dans le catalogue officiel.
 
 ### Carte Lovelace
 
-Dans les ressources des tableaux de bord, ajouter (ou mettre à jour) le module JavaScript `/guardian_ai/guardian-ai-card.js?v=0.4.0`. Actualiser le navigateur puis ajouter une carte manuelle :
+Dans les ressources des tableaux de bord, ajouter (ou mettre à jour) le module JavaScript `/guardian_ai/guardian-ai-card.js?v=1.0.0-beta.1`. Actualiser le navigateur puis ajouter une carte manuelle :
 
 ```yaml
 type: custom:guardian-ai-card
@@ -48,9 +52,9 @@ La carte découvre les entités Guardian automatiquement. Aucun deuxième dépô
 
 ### Guardian Brain et confidentialité
 
-L'IA est désactivée par défaut. Configurer un agent conversationnel Home Assistant **sans autorisation de contrôle des appareils**, puis activer l'analyse IA dans Guardian et renseigner son identifiant (par exemple `conversation.openai_conversation`). Utiliser le bouton Analyser avec IA.
+L'IA est désactivée par défaut. Configurer un agent conversationnel Home Assistant **sans autorisation de contrôle des appareils**, puis activer l'analyse IA dans Guardian et sélectionner cet agent (par exemple `conversation.openai_conversation`). Utiliser le bouton Analyser avec IA.
 
-Guardian transmet uniquement les types et niveaux des 50 premiers incidents, sans identifiant d'entité, état détaillé ou clé API. Le fournisseur choisi peut facturer les requêtes et appliquer ses propres règles de confidentialité. L'analyse n'est pas conservée après redémarrage. Guardian n'exécute aucune réparation automatique.
+Par défaut, Guardian transmet uniquement les types et niveaux des 50 premiers incidents. L'envoi des identifiants d'entités est facultatif et nécessite une activation explicite. Aucun état détaillé ni clé API n'est transmis par Guardian. Le fournisseur choisi peut facturer les requêtes et appliquer ses propres règles de confidentialité. L'analyse n'est pas conservée après redémarrage. Guardian n'exécute aucune réparation automatique.
 
 ### Interprétation et limites
 
@@ -60,7 +64,7 @@ Une valeur stable ne prouve pas une panne; la détection des rapports absents do
 
 HA Guardian AI is a free, open-source Home Assistant monitoring integration. Local monitoring requires no external service, subscription or YAML integration setup. AI is optional.
 
-**V0.4.0 Alpha — Guardian Brain:** startup, monitoring, persistent history and an initial OpenAI Conversation analysis have been verified on one live installation. Notifications and the updated card still require live validation. This is experimental software.
+**Current release: V1.0.0-beta.1 — Guardian AI.** Python, JavaScript, HACS and Hassfest checks passed for the beta code. Core monitoring and initial AI analysis were verified on a live installation in V0.4.0; V1 live validation remains pending.
 
 Features: five-minute polling, manual scan, configurable unavailability and low-battery thresholds, exclusions, opt-in silent/unknown sensors and idle automations, local recommendations, persistent history (200 closed incidents), optional HA notifications, manual AI analysis and bundled dashboard card.
 
@@ -70,17 +74,17 @@ Add `https://github.com/Acidburn1824/ha-guardian-ai` as a custom Integration rep
 
 **HACS versions:** prefer GitHub releases. If HACS displays a commit hash, open the repository menu → Redownload → Need a different version? → Release and select the published version (including pre-releases for beta testing).
 
-Register `/guardian_ai/guardian-ai-card.js?v=0.4.0` as a dashboard JavaScript module and add the card using the YAML above. Update the existing resource rather than duplicating it.
+Register `/guardian_ai/guardian-ai-card.js?v=1.0.0-beta.1` as a dashboard JavaScript module and add the card using the YAML above. Update the existing resource rather than duplicating it.
 
 ### AI and privacy
 
-AI is off by default. Configure a Home Assistant conversation agent **without device control permissions**, enable AI in Guardian options and enter the agent entity ID, then press Analyze with AI. Guardian sends only incident types and severities (up to 50). Provider privacy terms and charges may apply. Results are not persistent. No automatic repairs.
+AI is off by default. Configure a Home Assistant conversation agent **without device control permissions**, enable AI in Guardian options and select the agent, then press Analyze with AI. By default, Guardian sends only incident types and severities (up to 50). Entity IDs are included only with explicit opt-in. Provider privacy terms and charges may apply. Results are not persistent. No automatic repairs.
 
 ### Limitations
 
 Stable readings or idle automations are not proof of failure. Select regularly reporting sensors for missing-report detection. Closed incidents can reflect exclusion or disappearance, not repair. Unavailability confirmation restarts on reload. Incident attributes are capped at 100 warnings/information each and 20 recent closed incidents; counts are complete.
 
-## V1.0.0-beta.1 — development branch / branche de développement
+## V1.0.0-beta.1 — Nouveautés / What's new
 
 FR : contrôles opt-in des entités attendues, groupe d'exclusion mutuelle (états on simultanés), seuil de charge pour capteurs système en %, apprentissage local des mesures numériques (24 observations minimum, historique glissant de 288 échantillons, médiane et dispersion robuste), conservation des incidents lorsque l'entité disparaît, sélecteur d'agent IA et option explicite d'envoi des identifiants. Les noms restent privés par défaut. Les nouveaux contrôles sont des indices, pas des preuves de panne. Les capteurs système doivent déjà exister. Pas d'inspection automatique du YAML des automatisations ni de réparation automatique. Ressource carte manuelle : /guardian_ai/guardian-ai-card.js?v=1.0.0-beta.1.
 
@@ -93,7 +97,8 @@ EN: opt-in expected-entity checks, one mutually exclusive on-state group, percen
 - [x] Optional AI, recommendations and notifications (0.4.0; validation ongoing)
 - [x] V1 beta development: richer opt-in diagnostics, incident lifecycle, agent selector
 - [ ] V1 beta runtime and UI validation
-- [ ] Automation reference/conflict analysis and behavioral learning
+- [x] Opt-in numerical baseline learning and selected mutual-exclusion checks
+- [ ] Automatic automation reference/conflict analysis and automatic card registration
 - [ ] Official catalog submission after required checks and full release
 
 ## Tests & contributions
