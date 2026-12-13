@@ -5,6 +5,8 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 from .history import reconcile
 from .advanced import inspect_silent, summarize
+from .diagnostics import inspect_extra, report, new_warnings
+from homeassistant.components import persistent_notification
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.helpers import entity_registry as er
 from .monitor import inspect_states
@@ -16,6 +18,8 @@ class GuardianCoordinator(DataUpdateCoordinator):
         self.first_seen = {}
         self.store = Store(hass, 1, f'guardian_ai.history.{entry.entry_id}')
         self.history = None
+        self.ai_result = None
+        self.ai_lock = False
 
     async def _async_update_data(self):
         registry = er.async_get(self.hass)
@@ -27,6 +31,7 @@ class GuardianCoordinator(DataUpdateCoordinator):
         states = self.hass.states.async_all()
         findings = inspect_states(states, excluded, options.get("battery_threshold", 15))
         findings.extend(inspect_silent(states, set(options.get("silent_entities", [])), excluded, dt_util.utcnow(), options.get("silent_hours", 24)))
+        findings.extend(inspect_extra(states, excluded, set(options.get("watched_entities", [])), dt_util.utcnow(), options.get("idle_hours", 168)))
         current = {x["entity"] for x in findings if x["type"] == "unavailable"}
         now = monotonic()
         self.first_seen = {eid: self.first_seen.get(eid, now) for eid in current}
@@ -36,8 +41,13 @@ class GuardianCoordinator(DataUpdateCoordinator):
         if self.history is None:
             self.history = await self.store.async_load() or {"active": [], "closed": []}
         active, closed = reconcile(self.history["active"], self.history["closed"], confirmed, {s.entity_id for s in states}, excluded, pending, dt_util.utcnow().isoformat())
+        new = new_warnings(self.history["active"], active)
         new_history = {"active": active, "closed": closed}
         if new_history != self.history:
             await self.store.async_save(new_history)
             self.history = new_history
-        return {"incidents": active, "pending": len(pending - {x["entity"] for x in active if x["type"] == "unavailable"}), "closed": closed, "observed": sum(s.entity_id not in excluded for s in states), "categories": summarize(active)}
+        if new and options.get("notify_new", False):
+            persistent_notification.async_create(self.hass,
+                "\n".join(f"{x['entity']}: {x['type']}" for x in new[:20]),
+                title="Guardian AI", notification_id=f"guardian_ai_{self.entry.entry_id}")
+        return {"incidents": report(active), "pending": len(pending - {x["entity"] for x in active if x["type"] == "unavailable"}), "closed": closed, "observed": sum(s.entity_id not in excluded for s in states), "categories": summarize(active), "last_scan": dt_util.utcnow().isoformat()}

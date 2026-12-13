@@ -5,7 +5,7 @@
 <h1 align="center">HA Guardian AI</h1>
 <p align="center"><strong>Home Assistant automatise votre maison. Guardian AI vérifie qu'elle fonctionne vraiment.</strong></p>
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.3.0--alpha-orange">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.4.0--alpha-orange">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
   <img alt="HACS" src="https://img.shields.io/badge/HACS-custom-orange">
   <img alt="Privacy" src="https://img.shields.io/badge/privacy-local-green">
@@ -17,7 +17,7 @@
 
 HA Guardian AI est une intégration communautaire open source de surveillance et de diagnostic pour Home Assistant. Notre ambition : détecter les anomalies et, à terme, vérifier les résultats réels des automatisations.
 
-> **Version 0.3.0 Alpha :** surveillance locale en lecture seule. Le moteur IA n'est pas encore intégré. La V0.1.0 a été installée avec succès sur une première instance ; la V0.3.0 reste à valider en conditions réelles.
+> **Version 0.4.0 Alpha :** surveillance locale en lecture seule. Le moteur IA n'est pas encore intégré. La V0.1.0 a été installée avec succès sur une première instance ; la V0.3.0 reste à valider en conditions réelles.
 
 ### Fonctionnalités disponibles
 
@@ -130,3 +130,9 @@ type: custom:guardian-ai-card
 La carte découvre les capteurs Guardian via leurs attributs. Les capteurs silencieux doivent être sélectionnés dans les options, et sont signalés si aucun rapport HA n'est reçu pendant le délai configuré (24 h par défaut). Une valeur stable n'est pas en elle-même une panne. Le bouton de diagnostic actualise les contrôles. IA, conflits d'automatisations et notifications restent à développer. La carte et l'intégration 0.3.0 n'ont pas encore été validées sur HA.
 
 After restart, register `/guardian_ai/guardian-ai-card.js` as a JavaScript module dashboard resource and use the YAML above. Opt-in silent sensor monitoring uses HA last_reported, not unchanged values. AI, automation conflict diagnostics and notifications are not implemented. Runtime and UI validation pending.
+
+## V0.4.0 Alpha — Guardian Brain (development)
+
+**FR :** diagnostics locaux supplémentaires opt-in (capteurs inconnus, automatisations sans déclenchement récent), suggestions locales, notification persistante facultative des nouvelles alertes, date du dernier contrôle, carte enrichie. L'inactivité n'est pas une panne confirmée. L'IA est désactivée par défaut. Pour l'activer, configurer au préalable un agent conversationnel HA **sans accès au contrôle des appareils**, puis renseigner son identifiant `conversation.xxx` dans les options Guardian et utiliser le bouton d'analyse. Seuls les types et niveaux des 50 premiers incidents sont transmis par Guardian à l'agent; les règles de confidentialité et coûts de cet agent s'appliquent. Aucun correctif automatique. Analyse non persistante. La ressource de carte reste manuelle : `/guardian_ai/guardian-ai-card.js?v=0.4.0` (module). Mettre à jour la ressource existante, sans doublon. Tests HA et navigateur en attente.
+
+**EN:** opt-in unknown sensor and idle automation checks, local recommendations, optional persistent notifications for new warnings, last scan timestamp and enhanced card. Inactivity is not proof of failure. AI is disabled by default; configure a HA conversation agent **without device control access**, enter its `conversation.xxx` ID in Guardian options and press Analyze. Guardian sends only incident types and severities (max 50); agent privacy and cost policies apply. No automatic repairs. AI results are not persistent. Update the existing card module URL to `/guardian_ai/guardian-ai-card.js?v=0.4.0`. HA and browser testing pending.

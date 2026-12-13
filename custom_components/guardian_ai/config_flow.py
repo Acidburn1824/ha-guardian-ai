@@ -28,5 +28,10 @@ class GuardianOptionsFlow(config_entries.OptionsFlow):
             vol.Required("unavailable_minutes", default=options.get("unavailable_minutes", 15)): vol.All(vol.Coerce(int), vol.Range(min=5, max=1440)),
             vol.Optional("silent_entities", default=options.get("silent_entities", [])): selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor", multiple=True)),
             vol.Required("silent_hours", default=options.get("silent_hours", 24)): vol.All(vol.Coerce(int), vol.Range(min=1, max=720)),
+            vol.Optional("watched_entities", default=options.get("watched_entities", [])): selector.EntitySelector(selector.EntitySelectorConfig(multiple=True)),
+            vol.Required("idle_hours", default=options.get("idle_hours", 168)): vol.All(vol.Coerce(int), vol.Range(min=1, max=2160)),
+            vol.Required("notify_new", default=options.get("notify_new", False)): bool,
+            vol.Required("ai_enabled", default=options.get("ai_enabled", False)): bool,
+            vol.Optional("ai_agent", default=options.get("ai_agent", "")): str,
             vol.Required("ignore_hidden", default=options.get("ignore_hidden", True)): bool,
         }))

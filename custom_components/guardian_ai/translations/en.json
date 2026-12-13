@@ -26,11 +26,17 @@
       },
       "overview": {
         "name": "Overview"
+      },
+      "brain": {
+        "name": "AI analysis"
       }
     },
     "button": {
       "scan": {
         "name": "Run diagnostic"
+      },
+      "analyze": {
+        "name": "Analyze with AI"
       }
     }
   },
@@ -44,7 +50,12 @@
           "unavailable_minutes": "Minimum unavailable duration (minutes)",
           "ignore_hidden": "Ignore hidden or disabled entities",
           "silent_entities": "Sensors to monitor for missing reports",
-          "silent_hours": "Missing report threshold (hours)"
+          "silent_hours": "Missing report threshold (hours)",
+          "watched_entities": "Additional sensors and automations to check",
+          "idle_hours": "Automation inactivity threshold (hours)",
+          "notify_new": "Notify new warnings in Home Assistant",
+          "ai_enabled": "Allow manual AI analysis",
+          "ai_agent": "Read-only conversation agent ID (conversation.xxx)"
         }
       }
     }

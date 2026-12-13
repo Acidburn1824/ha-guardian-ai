@@ -26,11 +26,17 @@
       },
       "overview": {
         "name": "Vue générale"
+      },
+      "brain": {
+        "name": "Analyse IA"
       }
     },
     "button": {
       "scan": {
         "name": "Diagnostic immédiat"
+      },
+      "analyze": {
+        "name": "Analyser avec IA"
       }
     }
   },
@@ -44,7 +50,12 @@
           "unavailable_minutes": "Durée minimale d’indisponibilité (minutes)",
           "ignore_hidden": "Ignorer les entités masquées ou désactivées",
           "silent_entities": "Capteurs à surveiller pour absence de transmission",
-          "silent_hours": "Délai sans transmission (heures)"
+          "silent_hours": "Délai sans transmission (heures)",
+          "watched_entities": "Capteurs et automatisations à contrôler en plus",
+          "idle_hours": "Délai sans déclenchement (heures)",
+          "notify_new": "Notifier les nouvelles alertes dans Home Assistant",
+          "ai_enabled": "Autoriser une analyse IA manuelle",
+          "ai_agent": "Identifiant agent conversationnel sans contrôle (conversation.xxx)"
         }
       }
     }

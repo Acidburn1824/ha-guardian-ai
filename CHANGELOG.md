@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — Development alpha
+- Opt-in idle automation and unknown sensor checks.
+- Local recommendations and optional new-warning notifications.
+- Manual conversation agent analysis, disabled by default, anonymized input.
+- Enhanced card and options reload.
+- Runtime testing pending; resource registration remains manual.
+
 ## 0.3.0 — Alpha
 - Opt-in missing sensor report detection.
 - Overview sensor and manual diagnostic button.
