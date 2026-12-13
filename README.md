@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.png" alt="HA Guardian AI logo" width="240">
+</p>
+
 # HA Guardian AI — 0.1.0 alpha
 
 Local, read-only Home Assistant health monitor. No API key, YAML or external service. No AI yet.
