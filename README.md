@@ -2,16 +2,115 @@
   <img src="logo.png" alt="HA Guardian AI logo" width="240">
 </p>
 
-# HA Guardian AI — 0.1.1 alpha
+<h1 align="center">HA Guardian AI</h1>
+<p align="center"><strong>Home Assistant automatise votre maison. Guardian AI vérifie qu'elle fonctionne vraiment.</strong></p>
+<p align="center">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.1.1--alpha-orange">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+  <img alt="HACS" src="https://img.shields.io/badge/HACS-custom-orange">
+  <img alt="Privacy" src="https://img.shields.io/badge/privacy-local-green">
+</p>
 
-Local, read-only Home Assistant health monitor. No API key, YAML or external service. No AI yet.
+[🇫🇷 Français](#français) | [🇬🇧 English](#english) | [Changelog](CHANGELOG.md) | [Issues](https://github.com/Acidburn1824/ha-guardian-ai/issues)
 
-## Installation (HACS)
-Add `https://github.com/Acidburn1824/ha-guardian-ai` as a custom repository, category Integration. Download, restart Home Assistant, then Settings > Devices & services > Add integration > HA Guardian AI.
+## Français
 
-## Installation française
-Dans HACS, ajouter le dépôt personnalisé ci-dessus, catégorie Intégration. Télécharger, redémarrer Home Assistant, puis Paramètres > Appareils et services > Ajouter une intégration > HA Guardian AI.
+HA Guardian AI est une intégration communautaire open source de surveillance et de diagnostic pour Home Assistant. Notre ambition : détecter les anomalies et, à terme, vérifier les résultats réels des automatisations.
 
-Three sensors: warnings, information and pending checks. Polling every five minutes. Unavailable entities must remain unavailable for 15 minutes by default. Battery threshold: 15%. Both thresholds, hidden-entity filtering and individual exclusions are configurable through integration options. Disabled automations are informational, not faults. Incident details are limited to 100 per sensor; counts are complete.
+> **Version 0.1.1 Alpha :** surveillance locale en lecture seule. Le moteur IA n'est pas encore intégré. La V0.1.0 a été installée avec succès sur une première instance ; la V0.1.1 reste à valider en conditions réelles.
 
-Alpha limitations: no history, AI, repairs or notifications. Initial 0.1.0 installation validated on one HA instance; 0.1.1 runtime validation pending. Some intentionally offline devices may be reported.
+### Fonctionnalités disponibles
+
+| Fonctionnalité | Description |
+|---|---|
+| Surveillance | Analyse des états toutes les 5 minutes |
+| Entités indisponibles | Alerte après 15 minutes d'indisponibilité observée par défaut |
+| Batteries faibles | Seuil de 15 % par défaut, personnalisable |
+| Automatisations désactivées | Information, pas une panne |
+| Exclusions | Sélection individuelle des entités à ignorer |
+| Filtrage | Entités masquées ou désactivées ignorées par défaut |
+| Configuration | Interface native, sans YAML |
+| Confidentialité | Aucun service externe ni clé API nécessaire |
+
+### Installation via HACS
+
+1. Dans HACS, ouvrir le menu ⋮ puis **Dépôts personnalisés**.
+2. Ajouter `https://github.com/Acidburn1824/ha-guardian-ai` en catégorie **Intégration**.
+3. Rechercher HA Guardian AI et télécharger.
+4. Redémarrer Home Assistant.
+5. Ouvrir **Paramètres → Appareils et services → Ajouter une intégration**, puis rechercher HA Guardian AI.
+
+HACS est utilisé en mode dépôt personnalisé : le projet ne figure pas encore dans son catalogue officiel.
+
+### Configuration et capteurs
+
+Dans **Paramètres → Appareils et services → HA Guardian AI**, ouvrir les options de l'intégration pour régler le seuil de batterie, le délai d'indisponibilité, les exclusions et le filtrage.
+
+| Capteur | Signification |
+|---|---|
+| Alertes | Indisponibilités confirmées et batteries faibles |
+| Informations | Automatisations désactivées |
+| Contrôles en attente | Entités indisponibles dont le délai de confirmation n'est pas atteint |
+
+Les attributs des capteurs Alertes et Informations contiennent jusqu'à 100 incidents chacun. Les compteurs restent complets. La confirmation d'indisponibilité repart à zéro au redémarrage de l'intégration.
+
+### Feuille de route
+
+- [x] V0.1.0 — moteur de surveillance locale
+- [x] V0.1.1 — exclusions et seuils configurables
+- [ ] V0.2 — historique des incidents, capteurs potentiellement figés, diagnostics avancés
+- [ ] V0.3 — analyse IA optionnelle, locale ou distante
+- [ ] V0.4 — apprentissage des comportements habituels
+- [ ] V0.5 — carte Lovelace dédiée
+- [ ] V1.0 — version stable et candidature au catalogue HACS
+
+Les fonctionnalités futures sont des objectifs, pas des fonctionnalités disponibles. Aucune réparation automatique n'est exécutée par cette version.
+
+## English
+
+HA Guardian AI is an open-source, read-only health monitoring integration for Home Assistant. Its long-term goal is to detect abnormal behavior and verify actual automation outcomes.
+
+**Current version: 0.1.1 alpha.** No AI engine, API key, YAML or external service is required. Version 0.1.0 was installed successfully on one HA instance; 0.1.1 runtime validation is pending.
+
+### Features
+
+- Local polling every five minutes.
+- Unavailability warnings after a configurable observed duration (15 minutes by default).
+- Configurable low-battery threshold (15% by default).
+- Disabled automations reported as information, not faults.
+- Individual entity exclusions and optional hidden/disabled entity filtering.
+- Native configuration UI and French/English translations.
+
+### Installation
+
+In HACS, add `https://github.com/Acidburn1824/ha-guardian-ai` as a custom repository, category **Integration**. Download HA Guardian AI, restart Home Assistant, then go to **Settings → Devices & services → Add integration → HA Guardian AI**.
+
+Use the integration options to adjust monitoring thresholds and exclusions. Three sensors report warnings, information and pending checks. Warning and information sensor attributes list up to 100 incidents each; totals are not truncated. The unavailability confirmation timer resets when the integration restarts.
+
+### Roadmap
+
+Incident history, advanced diagnostics, optional local/cloud AI, behavioral learning, repair suggestions and a dedicated dashboard card are planned, not implemented. Official HACS listing is a future goal.
+
+## Contribuer / Contributing
+
+Les retours de la communauté sont les bienvenus ! / Community feedback is welcome!
+
+- [Signaler un problème / Report a bug](https://github.com/Acidburn1824/ha-guardian-ai/issues/new)
+- [Consulter les discussions et suggestions / Browse issues](https://github.com/Acidburn1824/ha-guardian-ai/issues)
+- [Historique des versions / Changelog](CHANGELOG.md)
+
+Pour les rapports de bugs, indiquez la version de Home Assistant, la version de Guardian AI, les symptômes et les étapes de reproduction. Supprimez les informations personnelles et les secrets des journaux avant publication.
+
+For bug reports, include HA and Guardian AI versions, symptoms and reproduction steps. Remove personal information and secrets from logs before posting.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Unit tests are included; the additional 0.1.1 tests have not yet been verified in this development session.
+
+## Licence / License
+
+[MIT](LICENSE) — Acidburn1824.
