@@ -55,7 +55,13 @@
           "idle_hours": "Automation inactivity threshold (hours)",
           "notify_new": "Notify new warnings in Home Assistant",
           "ai_enabled": "Allow manual AI analysis",
-          "ai_agent": "Read-only conversation agent ID (conversation.xxx)"
+          "ai_agent": "Read-only conversation agent",
+          "ai_include_ids": "Allow sending entity IDs to AI",
+          "expected_entities": "Entities expected to exist",
+          "resource_entities": "System utilization sensors (%)",
+          "resource_threshold": "Resource utilization threshold (%)",
+          "learning_entities": "Numeric sensors for local baseline learning",
+          "exclusive_entities": "Group of entities that must never be on together"
         }
       }
     }

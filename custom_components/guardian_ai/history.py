@@ -12,6 +12,9 @@ def reconcile(active, closed, findings, observed, excluded, pending, now, limit=
         if eid in pending and kind == "unavailable" and eid not in excluded:
             result.append(old)
             continue
+        if eid not in observed and eid not in excluded and kind != "missing_entity":
+            result.append({**old, "observation": "not_observed"})
+            continue
         reason = "excluded" if eid in excluded else "not_observed" if eid not in observed else "no_longer_detected"
         archive.append({**old, "closed_at": now, "closure_reason": reason})
     return result, archive[-limit:]

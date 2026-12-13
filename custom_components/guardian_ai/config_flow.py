@@ -22,6 +22,8 @@ class GuardianOptionsFlow(config_entries.OptionsFlow):
         if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
         options = self.config_entry.options
+        agent = options.get("ai_agent")
+        agent_key = vol.Optional("ai_agent", default=agent) if agent else vol.Optional("ai_agent")
         return self.async_show_form(step_id="init", data_schema=vol.Schema({
             vol.Optional("excluded_entities", default=options.get("excluded_entities", [])): selector.EntitySelector(selector.EntitySelectorConfig(multiple=True)),
             vol.Required("battery_threshold", default=options.get("battery_threshold", 15)): vol.All(vol.Coerce(int), vol.Range(min=0, max=100)),
@@ -32,6 +34,12 @@ class GuardianOptionsFlow(config_entries.OptionsFlow):
             vol.Required("idle_hours", default=options.get("idle_hours", 168)): vol.All(vol.Coerce(int), vol.Range(min=1, max=2160)),
             vol.Required("notify_new", default=options.get("notify_new", False)): bool,
             vol.Required("ai_enabled", default=options.get("ai_enabled", False)): bool,
-            vol.Optional("ai_agent", default=options.get("ai_agent", "")): str,
+            agent_key: selector.EntitySelector(selector.EntitySelectorConfig(domain="conversation")),
+            vol.Optional("ai_include_ids", default=options.get("ai_include_ids", False)): bool,
+            vol.Optional("expected_entities", default=options.get("expected_entities", [])): selector.EntitySelector(selector.EntitySelectorConfig(multiple=True)),
+            vol.Optional("resource_entities", default=options.get("resource_entities", [])): selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor", multiple=True)),
+            vol.Required("resource_threshold", default=options.get("resource_threshold", 90)): vol.All(vol.Coerce(int), vol.Range(min=1, max=100)),
+            vol.Optional("learning_entities", default=options.get("learning_entities", [])): selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor", multiple=True)),
+            vol.Optional("exclusive_entities", default=options.get("exclusive_entities", [])): selector.EntitySelector(selector.EntitySelectorConfig(multiple=True)),
             vol.Required("ignore_hidden", default=options.get("ignore_hidden", True)): bool,
         }))

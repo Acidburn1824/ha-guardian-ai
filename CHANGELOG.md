@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.1 — Development
+- Opt-in expected entities, mutual exclusion group, system percentage thresholds, rolling numeric baseline.
+- Retain incidents when observations disappear; mark them unobserved.
+- Conversation agent selector and explicit entity-ID sharing opt-in.
+- New diagnostics tests and bilingual documentation.
+- Runtime verification pending; no automatic repairs or automation configuration parsing.
+
 ## 0.4.0 — Development alpha
 - Opt-in idle automation and unknown sensor checks.
 - Local recommendations and optional new-warning notifications.

@@ -4,6 +4,7 @@ from time import monotonic
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 from .history import reconcile
+from .watch import inspect_watch
 from .advanced import inspect_silent, summarize
 from .diagnostics import inspect_extra, report, new_warnings
 from homeassistant.components import persistent_notification
@@ -18,6 +19,9 @@ class GuardianCoordinator(DataUpdateCoordinator):
         self.first_seen = {}
         self.store = Store(hass, 1, f'guardian_ai.history.{entry.entry_id}')
         self.history = None
+        self.samples = None
+        self.sample_store = Store(hass, 1, f'guardian_ai.samples.{entry.entry_id}')
+        self.last_sample = None
         self.ai_result = None
         self.ai_lock = False
 
@@ -32,6 +36,15 @@ class GuardianCoordinator(DataUpdateCoordinator):
         findings = inspect_states(states, excluded, options.get("battery_threshold", 15))
         findings.extend(inspect_silent(states, set(options.get("silent_entities", [])), excluded, dt_util.utcnow(), options.get("silent_hours", 24)))
         findings.extend(inspect_extra(states, excluded, set(options.get("watched_entities", [])), dt_util.utcnow(), options.get("idle_hours", 168)))
+        if self.samples is None:
+            self.samples = await self.sample_store.async_load() or {}
+        extra, samples = inspect_watch(states, excluded, options, self.samples)
+        findings.extend(extra)
+        if self.last_sample is None or monotonic() - self.last_sample >= 300:
+            if samples != self.samples:
+                await self.sample_store.async_save(samples)
+                self.samples = samples
+            self.last_sample = monotonic()
         current = {x["entity"] for x in findings if x["type"] == "unavailable"}
         now = monotonic()
         self.first_seen = {eid: self.first_seen.get(eid, now) for eid in current}

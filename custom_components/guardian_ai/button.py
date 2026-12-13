@@ -38,7 +38,7 @@ class GuardianBrainButton(GuardianButton):
             raise HomeAssistantError("Analysis already running")
         c.ai_lock = True
         try:
-            c.ai_result = await analyze(c.hass, options["ai_agent"].strip(), c.data["incidents"], c.hass.config.language)
+            c.ai_result = await analyze(c.hass, options["ai_agent"].strip(), c.data["incidents"], c.hass.config.language, options.get("ai_include_ids", False))
             c.async_set_updated_data(c.data)
         except Exception as err:
             raise HomeAssistantError("Guardian AI analysis failed; check the selected agent") from err

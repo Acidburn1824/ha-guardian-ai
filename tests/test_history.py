@@ -24,3 +24,8 @@ class HistoryTests(unittest.TestCase):
     def test_retention(self):
         a,c = m.reconcile([], [{"n":n} for n in range(220)], [],set(),set(),set(),"t1")
         self.assertEqual(len(c),200)
+    def test_missing_observation_keeps_incident(self):
+        item={"entity":"sensor.a","type":"low_battery","severity":"warning","first_detected":"t1"}
+        a,c=m.reconcile([item],[],[],set(),set(),set(),"t2")
+        self.assertEqual(a[0]["observation"],"not_observed")
+        self.assertEqual(c,[])

@@ -1,5 +1,9 @@
 """Pure, conservative diagnostics and read-only recommendations."""
 TIPS = {
+    "missing_entity": "Check the selected entity registry entry and automation references.",
+    "resource_high": "Review resource utilization and sustained load.",
+    "unusual_reading": "Compare the reading with the recent baseline and actual conditions.",
+    "exclusive_overlap": "Review the configured mutually exclusive devices and automation traces.",
     "unavailable": "Check integration connectivity, power and recent logs.",
     "low_battery": "Check or replace the battery.",
     "disabled_automation": "Check whether the automation was intentionally disabled.",
@@ -24,8 +28,8 @@ def inspect_extra(states, excluded, watched, now, hours):
 def report(incidents):
     return [{**x, "recommendation": TIPS.get(x["type"], "Review the entity in Home Assistant.")} for x in incidents]
 
-def anonymize(incidents):
-    return [{"type":x["type"],"severity":x["severity"]} for x in incidents[:50]]
+def anonymize(incidents, include_ids=False):
+    return [{"type":x["type"],"severity":x["severity"], **({"entity":x["entity"]} if include_ids else {})} for x in incidents[:50]]
 
 def new_warnings(previous, active):
     old = {(x["entity"],x["type"]) for x in previous if x["severity"]=="warning"}

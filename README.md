@@ -76,12 +76,19 @@ AI is off by default. Configure a Home Assistant conversation agent **without de
 
 Stable readings or idle automations are not proof of failure. Select regularly reporting sensors for missing-report detection. Closed incidents can reflect exclusion or disappearance, not repair. Unavailability confirmation restarts on reload. Incident attributes are capped at 100 warnings/information each and 20 recent closed incidents; counts are complete.
 
+## V1.0.0-beta.1 — development branch / branche de développement
+
+FR : contrôles opt-in des entités attendues, groupe d'exclusion mutuelle (états on simultanés), seuil de charge pour capteurs système en %, apprentissage local des mesures numériques (24 observations minimum, historique glissant de 288 échantillons, médiane et dispersion robuste), conservation des incidents lorsque l'entité disparaît, sélecteur d'agent IA et option explicite d'envoi des identifiants. Les noms restent privés par défaut. Les nouveaux contrôles sont des indices, pas des preuves de panne. Les capteurs système doivent déjà exister. Pas d'inspection automatique du YAML des automatisations ni de réparation automatique. Ressource carte manuelle : /guardian_ai/guardian-ai-card.js?v=1.0.0-beta.1.
+
+EN: opt-in expected-entity checks, one mutually exclusive on-state group, percentage resource threshold, local numeric baseline (24 minimum observations, 288 rolling samples, median and robust dispersion), retained incidents when entities disappear, AI agent selector and explicit entity-ID sharing option. IDs private by default. Findings are hints, not proof of failure. Existing system sensors required. No automatic automation YAML inspection or repairs. Manual card resource as above. Beta runtime validation pending.
+
 ## Roadmap / Feuille de route
 
 - [x] Local monitoring, exclusions, persistent incident history
 - [x] Opt-in missing reports and dashboard card
 - [x] Optional AI, recommendations and notifications (0.4.0; validation ongoing)
-- [ ] V1 beta: richer diagnostics, safer incident lifecycle, agent selector, card improvements
+- [x] V1 beta development: richer opt-in diagnostics, incident lifecycle, agent selector
+- [ ] V1 beta runtime and UI validation
 - [ ] Automation reference/conflict analysis and behavioral learning
 - [ ] Official catalog submission after required checks and full release
 
