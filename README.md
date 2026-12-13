@@ -34,6 +34,8 @@ Guardian AI est une intégration communautaire open source de surveillance et de
 
 Le dépôt n'est pas encore inclus dans le catalogue officiel.
 
+**Versions HACS :** privilégier les releases GitHub. Si HACS affiche un identifiant de commit, ouvrir le menu du dépôt → Retélécharger → Besoin d'une autre version ? → Release, puis sélectionner la version publiée (pré-release pour les bêta).
+
 ### Carte Lovelace
 
 Dans les ressources des tableaux de bord, ajouter (ou mettre à jour) le module JavaScript `/guardian_ai/guardian-ai-card.js?v=0.4.0`. Actualiser le navigateur puis ajouter une carte manuelle :
@@ -65,6 +67,8 @@ Features: five-minute polling, manual scan, configurable unavailability and low-
 ### Install and configure
 
 Add `https://github.com/Acidburn1824/ha-guardian-ai` as a custom Integration repository in HACS (or add from link in Marketplace). Download, restart HA and add HA Guardian AI in Settings → Devices & services. Configure thresholds and selected entities in integration options. Official catalog inclusion is not yet granted.
+
+**HACS versions:** prefer GitHub releases. If HACS displays a commit hash, open the repository menu → Redownload → Need a different version? → Release and select the published version (including pre-releases for beta testing).
 
 Register `/guardian_ai/guardian-ai-card.js?v=0.4.0` as a dashboard JavaScript module and add the card using the YAML above. Update the existing resource rather than duplicating it.
 
