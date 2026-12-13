@@ -14,4 +14,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(m.inspect_states([SimpleNamespace(entity_id='sensor.a',state='unknown',attributes={'device_class':'battery','unit_of_measurement':'%'})]),[])
     def test_binary_battery(self):
         self.assertEqual(m.inspect_states([SimpleNamespace(entity_id='binary_sensor.a',state='on',attributes={'device_class':'battery'})]),[])
+    def test_custom_threshold(self):
+        state = SimpleNamespace(entity_id='sensor.b',state='25',attributes={'device_class':'battery','unit_of_measurement':'%'})
+        self.assertEqual(m.inspect_states([state], battery_threshold=20), [])
+        self.assertEqual(len(m.inspect_states([state], battery_threshold=30)), 1)
 if __name__ == '__main__': unittest.main()

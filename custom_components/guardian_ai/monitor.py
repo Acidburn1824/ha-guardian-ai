@@ -1,4 +1,5 @@
-def inspect_states(states, excluded=()):
+def inspect_states(states, excluded=(), battery_threshold=15):
+    excluded = set(excluded)
     incidents = []
     for state in states:
         eid = state.entity_id
@@ -10,7 +11,7 @@ def inspect_states(states, excluded=()):
         elif state.attributes.get("device_class") == "battery" and domain == "sensor" and state.attributes.get("unit_of_measurement") == "%":
             try:
                 value = float(state.state)
-                if 0 <= value <= 15:
+                if 0 <= value <= battery_threshold:
                     incidents.append({"entity": eid, "type": "low_battery", "severity": "warning", "value": value})
             except (ValueError, TypeError):
                 pass

@@ -22,5 +22,18 @@
         "name": "Contrôles en attente"
       }
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Paramètres de surveillance",
+        "data": {
+          "excluded_entities": "Entités à exclure",
+          "battery_threshold": "Seuil de batterie (%)",
+          "unavailable_minutes": "Durée minimale d’indisponibilité (minutes)",
+          "ignore_hidden": "Ignorer les entités masquées ou désactivées"
+        }
+      }
+    }
   }
 }

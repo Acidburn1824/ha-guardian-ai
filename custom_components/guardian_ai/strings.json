@@ -22,5 +22,18 @@
         "name": "Pending checks"
       }
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Monitoring settings",
+        "data": {
+          "excluded_entities": "Excluded entities",
+          "battery_threshold": "Battery threshold (%)",
+          "unavailable_minutes": "Minimum unavailable duration (minutes)",
+          "ignore_hidden": "Ignore hidden or disabled entities"
+        }
+      }
+    }
   }
 }
