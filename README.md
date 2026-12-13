@@ -5,7 +5,7 @@
 <h1 align="center">HA Guardian AI</h1>
 <p align="center"><strong>Home Assistant automatise votre maison. Guardian AI vérifie qu'elle fonctionne vraiment.</strong></p>
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.1.1--alpha-orange">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.2.0--alpha-orange">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
   <img alt="HACS" src="https://img.shields.io/badge/HACS-custom-orange">
   <img alt="Privacy" src="https://img.shields.io/badge/privacy-local-green">
@@ -17,7 +17,7 @@
 
 HA Guardian AI est une intégration communautaire open source de surveillance et de diagnostic pour Home Assistant. Notre ambition : détecter les anomalies et, à terme, vérifier les résultats réels des automatisations.
 
-> **Version 0.1.1 Alpha :** surveillance locale en lecture seule. Le moteur IA n'est pas encore intégré. La V0.1.0 a été installée avec succès sur une première instance ; la V0.1.1 reste à valider en conditions réelles.
+> **Version 0.2.0 Alpha :** surveillance locale en lecture seule. Le moteur IA n'est pas encore intégré. La V0.1.0 a été installée avec succès sur une première instance ; la V0.2.0 reste à valider en conditions réelles.
 
 ### Fonctionnalités disponibles
 
@@ -51,6 +51,9 @@ Dans **Paramètres → Appareils et services → HA Guardian AI**, ouvrir les op
 | Alertes | Indisponibilités confirmées et batteries faibles |
 | Informations | Automatisations désactivées |
 | Contrôles en attente | Entités indisponibles dont le délai de confirmation n'est pas atteint |
+| Historique des incidents | Jusqu'à 200 incidents clôturés, dont les 20 derniers dans les attributs |
+
+L'historique est enregistré localement et survit aux redémarrages. Les dates correspondent aux observations de Guardian, non aux dates exactes de panne. Une clôture peut signifier une exclusion ou une entité disparue, pas nécessairement une réparation.
 
 Les attributs des capteurs Alertes et Informations contiennent jusqu'à 100 incidents chacun. Les compteurs restent complets. La confirmation d'indisponibilité repart à zéro au redémarrage de l'intégration.
 
@@ -58,7 +61,8 @@ Les attributs des capteurs Alertes et Informations contiennent jusqu'à 100 inci
 
 - [x] V0.1.0 — moteur de surveillance locale
 - [x] V0.1.1 — exclusions et seuils configurables
-- [ ] V0.2 — historique des incidents, capteurs potentiellement figés, diagnostics avancés
+- [x] V0.2.0 — historique persistant des incidents
+- [ ] V0.2.x — capteurs potentiellement figés, diagnostics avancés
 - [ ] V0.3 — analyse IA optionnelle, locale ou distante
 - [ ] V0.4 — apprentissage des comportements habituels
 - [ ] V0.5 — carte Lovelace dédiée
@@ -70,7 +74,7 @@ Les fonctionnalités futures sont des objectifs, pas des fonctionnalités dispon
 
 HA Guardian AI is an open-source, read-only health monitoring integration for Home Assistant. Its long-term goal is to detect abnormal behavior and verify actual automation outcomes.
 
-**Current version: 0.1.1 alpha.** No AI engine, API key, YAML or external service is required. Version 0.1.0 was installed successfully on one HA instance; 0.1.1 runtime validation is pending.
+**Current version: 0.2.0 alpha.** No AI engine, API key, YAML or external service is required. Version 0.1.0 was installed successfully on one HA instance; 0.2.0 runtime validation is pending.
 
 ### Features
 
@@ -85,11 +89,11 @@ HA Guardian AI is an open-source, read-only health monitoring integration for Ho
 
 In HACS, add `https://github.com/Acidburn1824/ha-guardian-ai` as a custom repository, category **Integration**. Download HA Guardian AI, restart Home Assistant, then go to **Settings → Devices & services → Add integration → HA Guardian AI**.
 
-Use the integration options to adjust monitoring thresholds and exclusions. Three sensors report warnings, information and pending checks. Warning and information sensor attributes list up to 100 incidents each; totals are not truncated. The unavailability confirmation timer resets when the integration restarts.
+Use the integration options to adjust monitoring thresholds and exclusions. Four sensors report warnings, information, pending checks and incident history. Warning and information sensor attributes list up to 100 incidents each; totals are not truncated. The unavailability confirmation timer resets when the integration restarts.
 
 ### Roadmap
 
-Incident history, advanced diagnostics, optional local/cloud AI, behavioral learning, repair suggestions and a dedicated dashboard card are planned, not implemented. Official HACS listing is a future goal.
+Persistent incident history is now available (200 closed records, last 20 exposed as attributes). Advanced diagnostics, optional local/cloud AI, behavioral learning, repair suggestions and a dedicated dashboard card are planned, not implemented. Official HACS listing is a future goal.
 
 ## Contribuer / Contributing
 
@@ -109,7 +113,7 @@ For bug reports, include HA and Guardian AI versions, symptoms and reproduction 
 python -m unittest discover -s tests -v
 ```
 
-Unit tests are included; the additional 0.1.1 tests have not yet been verified in this development session.
+Unit tests are included; the additional 0.2.0 tests have not yet been verified in this development session.
 
 ## Licence / License
 

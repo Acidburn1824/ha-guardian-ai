@@ -20,6 +20,9 @@
       },
       "pending": {
         "name": "Contrôles en attente"
+      },
+      "history": {
+        "name": "Historique des incidents"
       }
     }
   },

@@ -20,6 +20,9 @@
       },
       "pending": {
         "name": "Pending checks"
+      },
+      "history": {
+        "name": "Incident history"
       }
     }
   },

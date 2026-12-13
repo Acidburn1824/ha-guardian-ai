@@ -1,6 +1,9 @@
 from datetime import timedelta
 import logging
 from time import monotonic
+from homeassistant.helpers.storage import Store
+from homeassistant.util import dt as dt_util
+from .history import reconcile
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.helpers import entity_registry as er
 from .monitor import inspect_states
@@ -10,6 +13,8 @@ class GuardianCoordinator(DataUpdateCoordinator):
         super().__init__(hass, logging.getLogger(__name__), name="Guardian AI", config_entry=entry, update_interval=timedelta(minutes=5))
         self.entry = entry
         self.first_seen = {}
+        self.store = Store(hass, 1, f'guardian_ai.history.{entry.entry_id}')
+        self.history = None
 
     async def _async_update_data(self):
         registry = er.async_get(self.hass)
@@ -18,10 +23,19 @@ class GuardianCoordinator(DataUpdateCoordinator):
         excluded.update(entity.entity_id for entity in er.async_entries_for_config_entry(registry, self.entry.entry_id))
         if options.get("ignore_hidden", True):
             excluded.update(entity.entity_id for entity in registry.entities.values() if entity.hidden_by is not None or entity.disabled_by is not None)
-        findings = inspect_states(self.hass.states.async_all(), excluded, options.get("battery_threshold", 15))
+        states = self.hass.states.async_all()
+        findings = inspect_states(states, excluded, options.get("battery_threshold", 15))
         current = {x["entity"] for x in findings if x["type"] == "unavailable"}
         now = monotonic()
         self.first_seen = {eid: self.first_seen.get(eid, now) for eid in current}
         threshold = options.get("unavailable_minutes", 15) * 60
         confirmed = [x for x in findings if x["type"] != "unavailable" or now - self.first_seen[x["entity"]] >= threshold]
-        return {"incidents": confirmed, "pending": len(current - {x["entity"] for x in confirmed if x["type"] == "unavailable"})}
+        pending = current - {x["entity"] for x in confirmed if x["type"] == "unavailable"}
+        if self.history is None:
+            self.history = await self.store.async_load() or {"active": [], "closed": []}
+        active, closed = reconcile(self.history["active"], self.history["closed"], confirmed, {s.entity_id for s in states}, excluded, pending, dt_util.utcnow().isoformat())
+        new_history = {"active": active, "closed": closed}
+        if new_history != self.history:
+            await self.store.async_save(new_history)
+            self.history = new_history
+        return {"incidents": active, "pending": len(pending - {x["entity"] for x in active if x["type"] == "unavailable"}), "closed": closed}

@@ -4,7 +4,7 @@ from .const import DOMAIN
 
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([GuardianSensor(coordinator, entry.entry_id, key) for key in ("warnings", "information", "pending")])
+    async_add_entities([GuardianSensor(coordinator, entry.entry_id, key) for key in ("warnings", "information", "pending", "history")])
 
 class GuardianSensor(CoordinatorEntity, SensorEntity):
     _attr_has_entity_name = True
@@ -18,6 +18,8 @@ class GuardianSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def native_value(self):
+        if self.key == "history":
+            return len(self.coordinator.data["closed"])
         if self.key == "pending":
             return self.coordinator.data["pending"]
         severity = "warning" if self.key == "warnings" else "info"
@@ -25,6 +27,8 @@ class GuardianSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
+        if self.key == "history":
+            return {"incidents": list(reversed(self.coordinator.data["closed"][-20:])), "retention_limit": 200}
         if self.key == "pending":
             return None
         severity = "warning" if self.key == "warnings" else "info"
