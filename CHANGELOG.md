@@ -7,7 +7,9 @@
 - Enhanced card and options reload.
 - Localized card recommendations, last-scan display, preserved expanded sections.
 - AI request timeout (60 seconds).
-- Runtime testing pending; resource registration remains manual.
+- Startup, monitoring, history and initial OpenAI Conversation analysis verified on one live installation.
+- Notification and updated card runtime validation pending; resource registration remains manual.
+- Bilingual README refreshed and HACS/Hassfest validation workflows added.
 
 ## 0.3.0 — Alpha
 - Opt-in missing sensor report detection.
